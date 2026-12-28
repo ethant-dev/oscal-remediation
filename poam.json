@@ -1,0 +1,168 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "bbd8bbdc-5c8f-47d6-9f17-34a020596638",
+    "metadata": {
+      "title": "Handbook access review | training scenario",
+      "last-modified": "2026-12-28T12:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "system-id": {
+      "id": "handbook-lab"
+    },
+    "observations": [
+      {
+        "uuid": "089180d4-b43d-4107-8159-a31cbb212bfc",
+        "description": "Every access check opened a new SMB connection.",
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-12-28T10:31:00Z",
+        "relevant-evidence": [
+          {
+            "href": "https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/REVIEW.md",
+            "description": "Scope and limits of the access review"
+          }
+        ]
+      },
+      {
+        "uuid": "2b1151e1-7a32-49e9-b614-60579dc95d3b",
+        "description": "The share is configured read-only. The download test never attempts a write.",
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-12-28T10:31:00Z",
+        "relevant-evidence": [
+          {
+            "href": "https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/REVIEW.md",
+            "description": "Scope and limits of the access review"
+          }
+        ]
+      },
+      {
+        "uuid": "4f766575-6439-4ed5-bbd4-2efd25de7f2e",
+        "description": "Deleting a test identity left stale group references during early runs.",
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-12-28T10:31:00Z",
+        "relevant-evidence": [
+          {
+            "href": "https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/EVIDENCE.md",
+            "description": "Selected lab results"
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "uuid": "30bbdee5-5aa3-4cb6-bf45-b63e6d5ddba0",
+        "title": "Revocation during an open session",
+        "description": "Every access check opened a new SMB connection.",
+        "statement": "A former reader could retain access through a connected session.",
+        "status": "open",
+        "deadline": "2026-12-23T23:59:59Z",
+        "related-observations": [
+          {
+            "observation-uuid": "089180d4-b43d-4107-8159-a31cbb212bfc"
+          }
+        ]
+      },
+      {
+        "uuid": "d09c3d4d-4ac4-445f-8ce0-e55231520242",
+        "title": "Read-only enforcement",
+        "description": "The share is configured read-only. The download test never attempts a write.",
+        "statement": "A configuration mistake could allow a reader to change content without detection.",
+        "status": "open",
+        "deadline": "2027-01-04T23:59:59Z",
+        "related-observations": [
+          {
+            "observation-uuid": "2b1151e1-7a32-49e9-b614-60579dc95d3b"
+          }
+        ]
+      },
+      {
+        "uuid": "c8b88358-9afd-4210-9887-18f3aada5144",
+        "title": "Stale group references",
+        "description": "Deleting a test identity left stale group references during early runs.",
+        "statement": "Directory integrity checks could produce recurring errors after each test.",
+        "status": "closed",
+        "deadline": "2026-12-28T23:59:59Z",
+        "related-observations": [
+          {
+            "observation-uuid": "4f766575-6439-4ed5-bbd4-2efd25de7f2e"
+          }
+        ]
+      }
+    ],
+    "poam-items": [
+      {
+        "uuid": "3970ad27-8907-4cc0-a98c-8f09135e1e22",
+        "title": "Revocation during an open session",
+        "description": "Record the removal time and compare a previously connected session with a new session. Have the owner review the allowed delay.",
+        "props": [
+          {
+            "name": "ticket",
+            "value": "H-01",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          },
+          {
+            "name": "owner",
+            "value": "File services",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "30bbdee5-5aa3-4cb6-bf45-b63e6d5ddba0"
+          }
+        ]
+      },
+      {
+        "uuid": "995a8b8f-ad68-4692-8989-f1277da21aaf",
+        "title": "Read-only enforcement",
+        "description": "Test a write on a disposable copy as a reader and record the denial and unchanged contents.",
+        "props": [
+          {
+            "name": "ticket",
+            "value": "H-02",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          },
+          {
+            "name": "owner",
+            "value": "Lab operator",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "d09c3d4d-4ac4-445f-8ce0-e55231520242"
+          }
+        ]
+      },
+      {
+        "uuid": "4f095470-ecf5-45b0-b23b-375a5ce2cf00",
+        "title": "Stale group references",
+        "description": "Reuse a disabled test identity and repeat the directory check after access testing.",
+        "props": [
+          {
+            "name": "ticket",
+            "value": "H-03",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          },
+          {
+            "name": "owner",
+            "value": "Directory services",
+            "ns": "https://github.com/ethant-dev/oscal-remediation"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "c8b88358-9afd-4210-9887-18f3aada5144"
+          }
+        ],
+        "remarks": "Two boots reported zero errors after the test. The repeat run confirmed the account was disabled and only the baseline reader remained."
+      }
+    ]
+  }
+}
