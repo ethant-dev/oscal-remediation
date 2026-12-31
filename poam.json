@@ -1,10 +1,10 @@
 {
   "plan-of-action-and-milestones": {
-    "uuid": "bbd8bbdc-5c8f-47d6-9f17-34a020596638",
+    "uuid": "68e9a1f3-8e08-4119-9751-5ffc6065bd42",
     "metadata": {
       "title": "Handbook access review | training scenario",
-      "last-modified": "2026-12-28T12:00:00Z",
-      "version": "1.0",
+      "last-modified": "2026-12-31T22:02:00Z",
+      "version": "1.1",
       "oscal-version": "1.2.3"
     },
     "system-id": {
@@ -12,30 +12,30 @@
     },
     "observations": [
       {
-        "uuid": "089180d4-b43d-4107-8159-a31cbb212bfc",
-        "description": "Every access check opened a new SMB connection.",
+        "uuid": "7b8560f6-e834-42f9-9efc-3eea93cfb5d8",
+        "description": "After group removal, the existing connection retrieved new bytes at 30 seconds in both runs. All four new connections after removal were denied.",
         "methods": [
-          "EXAMINE"
+          "TEST"
         ],
-        "collected": "2026-12-28T10:31:00Z",
+        "collected": "2026-12-31T22:01:44Z",
         "relevant-evidence": [
           {
-            "href": "https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/REVIEW.md",
-            "description": "Scope and limits of the access review"
+            "href": "https://github.com/ethant-dev/active-directory-lab/blob/d87869cd5a202330b97abd829cbd6920bfe02d72/RETEST.md",
+            "description": "December 31 connected reader and overwrite results from two runs"
           }
         ]
       },
       {
-        "uuid": "2b1151e1-7a32-49e9-b614-60579dc95d3b",
-        "description": "The share is configured read-only. The download test never attempts a write.",
+        "uuid": "8c717e91-1e83-49cf-a9b0-3115423260bc",
+        "description": "Two reader overwrites of disposable copies were denied. A local byte comparison found each copy unchanged.",
         "methods": [
-          "EXAMINE"
+          "TEST"
         ],
-        "collected": "2026-12-28T10:31:00Z",
+        "collected": "2026-12-31T22:01:44Z",
         "relevant-evidence": [
           {
-            "href": "https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/REVIEW.md",
-            "description": "Scope and limits of the access review"
+            "href": "https://github.com/ethant-dev/active-directory-lab/blob/d87869cd5a202330b97abd829cbd6920bfe02d72/RETEST.md",
+            "description": "December 31 connected reader and overwrite results from two runs"
           }
         ]
       },
@@ -58,26 +58,26 @@
       {
         "uuid": "30bbdee5-5aa3-4cb6-bf45-b63e6d5ddba0",
         "title": "Revocation during an open session",
-        "description": "Every access check opened a new SMB connection.",
+        "description": "After group removal, the existing connection retrieved new bytes at 30 seconds in both runs. All four new connections after removal were denied.",
         "statement": "A former reader could retain access through a connected session.",
         "status": "open",
         "deadline": "2026-12-23T23:59:59Z",
         "related-observations": [
           {
-            "observation-uuid": "089180d4-b43d-4107-8159-a31cbb212bfc"
+            "observation-uuid": "7b8560f6-e834-42f9-9efc-3eea93cfb5d8"
           }
         ]
       },
       {
         "uuid": "d09c3d4d-4ac4-445f-8ce0-e55231520242",
-        "title": "Read-only enforcement",
-        "description": "The share is configured read-only. The download test never attempts a write.",
+        "title": "Overwrite of a disposable handbook copy",
+        "description": "Two reader overwrites of disposable copies were denied. A local byte comparison found each copy unchanged.",
         "statement": "A configuration mistake could allow a reader to change content without detection.",
-        "status": "open",
+        "status": "closed",
         "deadline": "2027-01-04T23:59:59Z",
         "related-observations": [
           {
-            "observation-uuid": "2b1151e1-7a32-49e9-b614-60579dc95d3b"
+            "observation-uuid": "8c717e91-1e83-49cf-a9b0-3115423260bc"
           }
         ]
       },
@@ -99,7 +99,7 @@
       {
         "uuid": "3970ad27-8907-4cc0-a98c-8f09135e1e22",
         "title": "Revocation during an open session",
-        "description": "Record the removal time and compare a previously connected session with a new session. Have the owner review the allowed delay.",
+        "description": "An existing reader saw new content after 30 seconds in both runs. Ask the owner to set an acceptable delay, then retest an approved offboarding procedure against that limit.",
         "props": [
           {
             "name": "ticket",
@@ -120,7 +120,7 @@
       },
       {
         "uuid": "995a8b8f-ad68-4692-8989-f1277da21aaf",
-        "title": "Read-only enforcement",
+        "title": "Overwrite of a disposable handbook copy",
         "description": "Test a write on a disposable copy as a reader and record the denial and unchanged contents.",
         "props": [
           {
@@ -138,7 +138,8 @@
           {
             "risk-uuid": "d09c3d4d-4ac4-445f-8ce0-e55231520242"
           }
-        ]
+        ],
+        "remarks": "Both overwrite attempts returned access denied and both disposable copies remained byte-for-byte unchanged. Closure covers only this operation in the lab."
       },
       {
         "uuid": "4f095470-ecf5-45b0-b23b-375a5ce2cf00",

@@ -1,36 +1,37 @@
 # Handbook access · Remediation tracker
 
-A reviewer asks whether access ends immediately when someone leaves the reader group. The lab shows that a new connection is denied. An already connected reader is a separate question. That distinction keeps the first item open.
+**One finding remains open.** A reader in the Samba lab could still read a new edit 30 seconds after group removal. A new connection with the same account was denied. File services needs an agreed deadline for terminating access and a test of that deadline.
 
-[Management report](STATUS.md) · [OSCAL plan of action and milestones](poam.json) · [Original access review](https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/REVIEW.md)
+[Current report](STATUS.md) · [OSCAL register](poam.json) · [December 28 report](https://github.com/ethant-dev/oscal-remediation/blob/43fd4456e43e79e25eb554e2067f5b2895d6e47f/STATUS.md) · [December 31 lab evidence](https://github.com/ethant-dev/active-directory-lab/blob/d87869cd5a202330b97abd829cbd6920bfe02d72/RETEST.md)
 
-## Decision for the weekly review
+## What changed in the review
 
-| Item | Decision | Evidence needed |
+| Item | December 28 | December 31 decision |
 | --- | --- | --- |
-| H-01 | Escalate the overdue session test to file services. | Compare a connected reader with a fresh login after removal. Have the owner document an acceptable delay. |
-| H-02 | Keep the read-only claim under review. | Record the result of a write attempt on a disposable copy and compare the file before and after. |
-| H-03 | Close the stale-reference issue within the lab. | [Two post-test checks](https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/EVIDENCE.md) reported zero errors. The repeat test also confirmed cleanup. |
+| H-01 · Existing sessions | Open, overdue | Keep open. The connected reader retrieved changed bytes. Record an acceptable removal interval and test an approved response. |
+| H-02 · Reader overwrite | Open, due soon | Close the scoped test. The attempted overwrite failed and the disposable copy was unchanged. Reassess after a permissions change. |
+| H-03 · Stale references | Closed | Keep closed based on [two original integrity checks](https://github.com/ethant-dev/active-directory-lab/blob/dcd69e3/EVIDENCE.md). |
 
-**For the handbook owner**  
-In both tests, a new connection could no longer read the handbook after group removal. We still need to find out what happens when a colleague has the handbook open. Until that test is complete, please avoid promising immediate removal.
+**Update for the handbook owner**
 
-## How the report is built
+> Removing the group blocked new connections in the lab. Someone already connected could still see a new edit after 30 seconds. How soon must an existing reader lose access? Once we agree on the requirement, we can test whether our offboarding procedure meets it.
 
-The register links a tracking item to a risk, an observation and its source. Team names, deadlines and the review calendar are fictional. Technical observations are from the Samba lab. The project uses NIST’s [OSCAL 1.2.3 release](https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3) to represent a plan of action and milestones (POA&M).
+## Reproduce the report
 
-Run with Python 3.11+ in a virtual environment.
+The register links each ticket to a risk, observation and source. The team names and deadlines are fictional. The evidence comes from the Samba training environment. The file uses the [NIST OSCAL 1.2.3 release](https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3) to represent a plan of action and milestones (POA&M).
+
+Run from this folder with Python 3.11+ in a virtual environment.
 
 ~~~sh
 python -m pip install -r requirements.txt
-python review.py --as-of 2026-12-28
+python review.py
 python -m unittest -v
 ~~~
 
-On first use the script downloads the NIST JSON schema, verifies its pinned checksum and caches it locally. Validation uses a Unicode-aware pattern matcher. The tracker then applies its own rules for this small register, including one risk per ticket, an owner, an evidence reference and a verification note for closure.
+On first use the script downloads the NIST JSON schema, checks its pinned checksum and caches it locally. Validation uses a Unicode-aware pattern matcher. The tracker also checks for one risk per ticket, an owner, an evidence reference and a verification note for closure.
 
-An open item is overdue after its UTC due date. Due today through seven days ahead counts as due soon. Overdue items are included in the open count. Changing the review date recalculates aging against the same snapshot. It does not reconstruct past status changes.
+The default report date comes from the register's UTC modification date. Use `python review.py --as-of 2027-01-07` to check aging against a later date. Earlier dates require the corresponding Git revision, so a later closure cannot appear in an earlier report. Due today through seven days ahead counts as due soon. An open item becomes overdue the day after its UTC deadline.
 
-[Continuous integration](.github/workflows/check.yml) regenerates the report and rejects drift. A valid document can still contain weak evidence. A reviewer must read the source and decide whether it supports closure.
+[Continuous integration](.github/workflows/check.yml) regenerates the dated report and rejects differences. A reviewer still needs to read the evidence and decide whether it supports the claim.
 
 Training project developed with OpenAI Codex. No agency data, compliance certification or commercial GRC deployment is implied.

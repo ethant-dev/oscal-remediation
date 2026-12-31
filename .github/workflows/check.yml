@@ -12,5 +12,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
-      - run: python review.py --as-of 2026-12-28 --output STATUS.md
+      - run: python review.py --output STATUS.md
       - run: git diff --exit-code -- STATUS.md
